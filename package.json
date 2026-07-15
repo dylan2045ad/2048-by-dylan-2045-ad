@@ -1,0 +1,11 @@
+{
+  "name": "2048-by-dylan-2045-ad",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check js/game-engine.js && node --check js/app.js"
+  }
+}
+

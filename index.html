@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="2048 by Dylan 2045 ad — a neon cyber-city edition of the classic number puzzle."
+    />
+    <meta name="theme-color" content="#050913" />
+    <meta property="og:title" content="2048 by Dylan 2045 ad" />
+    <meta
+      property="og:description"
+      content="Merge the neon. Own the grid. Reach 2048."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://dylan2045ad.github.io/2048-by-dylan-2045-ad/"
+    />
+    <meta
+      property="og:image"
+      content="https://dylan2045ad.github.io/2048-by-dylan-2045-ad/assets/dylan-header.jpg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>2048 by Dylan 2045 ad</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="js/app.js"></script>
+  </head>
+  <body>
+    <div class="city-atmosphere" aria-hidden="true">
+      <div class="city-atmosphere__grid"></div>
+      <div class="city-atmosphere__rain"></div>
+    </div>
+
+    <main class="site-shell">
+      <header class="hero" aria-labelledby="page-title">
+        <div class="hero__image-wrap">
+          <img
+            class="hero__image"
+            src="assets/dylan-header.jpg"
+            alt="Dylan holding a bass guitar in a green and blue futuristic city"
+            width="1280"
+            height="1163"
+            fetchpriority="high"
+          />
+          <div class="hero__scanlines" aria-hidden="true"></div>
+          <div class="hero__badge">DYLAN // 2045 AD</div>
+        </div>
+
+        <div class="hero__copy">
+          <p class="eyebrow"><span></span> NEON GRID PROTOCOL <span></span></p>
+          <h1 id="page-title">2048 <em>by Dylan 2045 ad</em></h1>
+          <p>Merge the neon. Own the grid. Reach 2048.</p>
+        </div>
+      </header>
+
+      <section class="game-shell" aria-label="2048 game">
+        <div class="game-column">
+          <div class="command-deck">
+            <div class="score-bank" aria-label="Score board">
+              <div class="score-card">
+                <span>SCORE</span>
+                <strong id="score">0</strong>
+                <b id="score-addition" aria-hidden="true"></b>
+              </div>
+              <div class="score-card score-card--best">
+                <span>BEST</span>
+                <strong id="best-score">0</strong>
+              </div>
+            </div>
+
+            <div class="action-bank">
+              <button class="cyber-button cyber-button--subtle" id="undo-button" type="button" disabled>
+                UNDO
+              </button>
+              <button class="cyber-button" id="new-game-button" type="button">NEW GAME</button>
+            </div>
+          </div>
+
+          <div class="board-frame">
+            <div class="board-frame__topline">
+              <span><i></i> CITY GRID // ONLINE</span>
+              <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="true">
+                SOUND ON
+              </button>
+            </div>
+
+            <div
+              class="game-board"
+              id="game-board"
+              role="application"
+              tabindex="0"
+              aria-label="2048 game board. Use arrow keys or W A S D to move tiles."
+            >
+              <div class="grid-background" id="grid-background" aria-hidden="true"></div>
+              <div class="tile-layer" id="tile-layer" aria-hidden="true"></div>
+
+              <div
+                class="game-overlay"
+                id="game-overlay"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="overlay-title"
+                hidden
+              >
+                <p id="overlay-kicker">SYSTEM NOTICE</p>
+                <h2 id="overlay-title">GRID LOCKED</h2>
+                <p id="overlay-copy">No more moves remain.</p>
+                <div class="game-overlay__actions">
+                  <button
+                    class="cyber-button cyber-button--subtle"
+                    id="continue-button"
+                    type="button"
+                    hidden
+                  >
+                    KEEP GOING
+                  </button>
+                  <button class="cyber-button" id="overlay-restart-button" type="button">
+                    RUN IT BACK
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <p class="screen-reader-status" id="game-status" aria-live="polite"></p>
+          </div>
+
+          <nav class="direction-pad" aria-label="Touch movement controls">
+            <button class="direction-pad__up" type="button" data-direction="up" aria-label="Move up">↑</button>
+            <button class="direction-pad__left" type="button" data-direction="left" aria-label="Move left">←</button>
+            <div class="direction-pad__core" aria-hidden="true">D</div>
+            <button class="direction-pad__right" type="button" data-direction="right" aria-label="Move right">→</button>
+            <button class="direction-pad__down" type="button" data-direction="down" aria-label="Move down">↓</button>
+          </nav>
+        </div>
+
+        <aside class="intel-panel" aria-label="How to play">
+          <section class="intel-card intel-card--mission">
+            <p class="intel-card__label">MISSION</p>
+            <h2>BUILD THE 2048 CORE</h2>
+            <p>
+              Slide matching numbers together. Every merge powers a brighter district. Keep the grid alive
+              until the 2048 tile comes online.
+            </p>
+          </section>
+
+          <section class="intel-card">
+            <p class="intel-card__label">CONTROLS</p>
+            <ul class="control-list">
+              <li><span class="key-cluster"><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd></span><b>Arrow keys</b></li>
+              <li><span class="key-cluster"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><b>WASD</b></li>
+              <li><span class="swipe-icon" aria-hidden="true">↔</span><b>Swipe anywhere on the grid</b></li>
+            </ul>
+          </section>
+
+          <section class="intel-card intel-card--tips">
+            <p class="intel-card__label">STREET INTEL</p>
+            <ol>
+              <li>Keep your highest tile in a corner.</li>
+              <li>Build chains along one edge.</li>
+              <li>Use UNDO once to reverse your last move.</li>
+            </ol>
+          </section>
+
+          <div class="district-meter" aria-hidden="true">
+            <span>DISTRICT POWER</span>
+            <div><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <footer>
+      <span>DYLAN 2045 AD</span>
+      <i></i>
+      <span>NEON PUZZLE SYSTEM</span>
+    </footer>
+  </body>
+</html>
